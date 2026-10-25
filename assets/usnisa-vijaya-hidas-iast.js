@@ -7,15 +7,15 @@
 //   vajrolī bhave → vajrodbhave；yantur → yantu；abhiṣekatu mam → abhiṣiñcantu māṃ；
 //   kāya pariśuddhe → kāyapariśuddhir；sarva gati pariśuddhe → sarvagatipariśuddhiś ca；
 //   -ṭhiti → -ṭhite；avalokane/paripūraṇa → avalokini/paripūraṇi；
-//   "oṃ mudre mudre"、"oṃ he he"、"oṃ āhara āhara" 補回 oṃ；未收 suvajre（僅寫本 F 有）。
+//   "oṃ namo bhagavate"、"oṃ mudre mudre"、"oṃ he he"、"oṃ āhara āhara" 補回 oṃ；vijaya pariśuddhe → vijayā-pariśuddhe（長音）；未收 suvajre（僅寫本 F 有）。
 // 前行、結行咒與其他附加咒不在 Hidas 範圍，未收錄。
-window.USNISA_VIJAYA_HIDAS_IAST = `namo bhagavate sarvatrailokya prativiśiṣṭāya buddhāya te namaḥ
+window.USNISA_VIJAYA_HIDAS_IAST = `oṃ namo bhagavate sarvatrailokya prativiśiṣṭāya buddhāya te namaḥ
 
 tadyathā oṃ bhrūṃ bhrūṃ bhrūṃ śodhaya śodhaya viśodhaya viśodhaya
 
 asama samantāvabhāsa spharaṇa gati gagane svabhāva viśuddhe
 
-uṣṇīṣa vijaya pariśuddhe
+uṣṇīṣa vijayā pariśuddhe
 
 abhiṣiñcantu māṃ sarvatathāgatāḥ sugatavara vacanāmṛtābhiṣekair
 
@@ -23,9 +23,9 @@ mahāmudrā mantrapadaiḥ oṃ āhara āhara āyuḥsaṃdhāraṇi
 
 śodhaya śodhaya viśodhaya viśodhaya gagana svabhāva viśuddhe
 
-uṣṇīṣa vijaya pariśuddhe sahasra raśmi saṃcodite
+uṣṇīṣa vijayā pariśuddhe sahasra raśmi saṃcodite
 
-sarvatathāgata avalokini ṣaṭpāramitā paripūraṇi
+sarvatathāgatāvalokini ṣaṭpāramitā paripūraṇi
 
 sarvatathāgata māte daśabhūmi pratiṣṭhite
 
