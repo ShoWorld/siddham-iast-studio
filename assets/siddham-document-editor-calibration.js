@@ -84,7 +84,8 @@
       glyphStyle: controls.glyphStyle.value,
       siddhamSize: controls.fontSize.value,
       previewOrder: controls.previewOrder.value,
-      previewSpacing: controls.previewSpacing.value
+      previewSpacing: controls.previewSpacing.value,
+      previewRowGap: controls.previewRowGap.value
     };
   }
 
@@ -102,6 +103,9 @@
     controls.previewSpacing.value = /^-?(?:[0-9]|1[0-2])$/.test(String(selected.previewSpacing || ""))
       ? String(selected.previewSpacing)
       : "0";
+    controls.previewRowGap.value = /^-?(?:[0-9]|[1-3][0-9]|40)$/.test(String(selected.previewRowGap || ""))
+      ? String(selected.previewRowGap)
+      : "0";
     const features = ['"liga" 1', '"dlig" 1', '"clig" 1', '"ccmp" 1'];
     if (controls.glyphStyle.value !== "standard") {
       features.push(`"${controls.glyphStyle.value}" 1`);
@@ -115,6 +119,7 @@
     controls.view.style.setProperty("--editor-preview-iast-size", `${Math.round(previewBaseSize * (iastPrimary ? 0.75 : 0.57))}px`);
     controls.view.style.setProperty("--editor-preview-siddham-size", `${previewBaseSize}px`);
     controls.view.style.setProperty("--editor-preview-spacing-adjust", `${controls.previewSpacing.value}px`);
+    controls.view.style.setProperty("--editor-preview-row-gap", `${controls.previewRowGap.value}px`);
     controls.view.classList.toggle("preview-siddham-top", !iastPrimary);
     const previewLabel = document.querySelector("#siddhamDocumentPreviewLabel");
     if (previewLabel) previewLabel.textContent = iastPrimary ? "IAST 在上、悉曇在下" : "悉曇在上、IAST 在下";
@@ -558,7 +563,8 @@
       glyphStyle: document.querySelector("#siddhamDocumentGlyphStyle"),
       fontSize: document.querySelector("#siddhamDocumentFontSize"),
       previewOrder: document.querySelector("#siddhamDocumentPreviewOrder"),
-      previewSpacing: document.querySelector("#siddhamDocumentPreviewSpacing")
+      previewSpacing: document.querySelector("#siddhamDocumentPreviewSpacing"),
+      previewRowGap: document.querySelector("#siddhamDocumentPreviewRowGap")
     };
     if (!controls.iast || !controls.siddham || !controls.preview) return;
     const gallery = document.createElement("details");
@@ -573,7 +579,7 @@
       event.preventDefault();
       reportStatus("已複製原始 Unicode 悉曇字。");
     });
-    [controls.iastFont, controls.siddhamFont, controls.glyphStyle, controls.fontSize, controls.previewOrder, controls.previewSpacing].forEach((control) => {
+    [controls.iastFont, controls.siddhamFont, controls.glyphStyle, controls.fontSize, controls.previewOrder, controls.previewSpacing, controls.previewRowGap].forEach((control) => {
       control.addEventListener("change", () => {
         applyAppearance(currentAppearance());
         syncLegacyOutput();
@@ -599,7 +605,7 @@
     });
     document.querySelector("#siddhamDocumentSample").addEventListener("click", () => {
       setDocument({ iast: window.USNISA_VIJAYA_IAST || "" });
-      reportStatus("已載入佛頂尊勝陀羅尼依貝葉經書校正版。");
+      reportStatus("已載入佛頂尊勝陀羅尼範例（「本來無一物」版）。");
     });
     document.querySelector("#siddhamDocumentClear").addEventListener("click", () => {
       setDocument({ iast: "" });

@@ -78,14 +78,20 @@
 
   const previewSpacing = document.createElement("label");
   previewSpacing.className = "preview-spacing-control";
-  previewSpacing.title = "0 為預設；負數更靠近，正數更疏";
-  previewSpacing.innerHTML = '上下間距 <input id="siddhamDocumentPreviewSpacing" type="number" min="-9" max="12" step="1" value="0" inputmode="numeric" aria-label="逐行閱讀預覽上下間距"> px';
+  previewSpacing.title = "0 為預設；負數更靠近，正數更疏。控制「IAST」跟「悉曇」同一行的距離";
+  previewSpacing.innerHTML = '行距 <input id="siddhamDocumentPreviewSpacing" type="number" min="-9" max="12" step="1" value="0" inputmode="numeric" aria-label="逐行閱讀預覽行距"> px';
   document.querySelector("#siddhamDocumentPreview").previousElementSibling.appendChild(previewSpacing);
+
+  const previewRowGap = document.createElement("label");
+  previewRowGap.className = "preview-spacing-control";
+  previewRowGap.title = "0 為預設；負數更靠近，正數更疏。控制「一段」跟「下一段」的距離";
+  previewRowGap.innerHTML = '段落間距 <input id="siddhamDocumentPreviewRowGap" type="number" min="-28" max="40" step="1" value="0" inputmode="numeric" aria-label="逐行閱讀預覽段落間距"> px';
+  document.querySelector("#siddhamDocumentPreview").previousElementSibling.appendChild(previewRowGap);
 
   const previewWordGap = document.createElement("label");
   previewWordGap.className = "preview-spacing-control";
   previewWordGap.title = "0 為預設；負數更靠近，正數更疏";
-  previewWordGap.innerHTML = '字距 <input id="siddhamDocumentPreviewWordGap" type="number" min="-18" max="40" step="1" value="0" inputmode="numeric" aria-label="逐行閱讀預覽字距"> px';
+  previewWordGap.innerHTML = '空格距離 <input id="siddhamDocumentPreviewWordGap" type="number" min="-18" max="40" step="1" value="0" inputmode="numeric" aria-label="逐行閱讀預覽空格距離"> px';
   document.querySelector("#siddhamDocumentPreview").previousElementSibling.appendChild(previewWordGap);
 
   window.SiddhamDocumentEditor.init({
@@ -94,4 +100,14 @@
     setStatus
   });
   document.querySelector("#siddhamDocumentSample").textContent = "載入尊勝咒範例";
+  const hidasSample = Object.assign(document.createElement("button"), {
+    type: "button", id: "siddhamDocumentHidasSample", textContent: "載入 Hidas 校勘版", disabled: !window.USNISA_VIJAYA_HIDAS_IAST
+  });
+  document.querySelector("#siddhamDocumentSample").after(hidasSample);
+  hidasSample.addEventListener("click", () => {
+    const box = document.querySelector("#siddhamDocumentIast");
+    box.value = window.USNISA_VIJAYA_HIDAS_IAST || "";
+    box.dispatchEvent(new Event("input", { bubbles: true }));
+    setStatus("已載入佛頂尊勝陀羅尼 Hidas 校勘版（Hidas 2020，尼泊爾寫本校勘）。");
+  });
 })();

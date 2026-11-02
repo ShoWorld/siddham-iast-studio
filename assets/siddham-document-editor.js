@@ -551,7 +551,7 @@
     });
     document.querySelector("#siddhamDocumentSample").addEventListener("click", () => {
       setDocument({ iast: window.USNISA_VIJAYA_IAST || "" });
-      reportStatus("已載入佛頂尊勝陀羅尼依貝葉經書校正版。");
+      reportStatus("已載入佛頂尊勝陀羅尼範例（「本來無一物」版）。");
     });
     document.querySelector("#siddhamDocumentClear").addEventListener("click", () => {
       setDocument({ iast: "" });
