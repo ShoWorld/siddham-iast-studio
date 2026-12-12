@@ -62,3 +62,6 @@ samantān mocaya mocaya samantaraśmi pariśuddhe
 sarvatathāgata hṛdayādhiṣṭhānādhiṣṭhite
 
 oṃ mudre mudre mahāmudre mahāmudrā mantrapade svāhā`;
+
+// 預設範例：載入本檔後，編輯器的「載入尊勝咒範例」與初始內容都使用 Hidas 校勘版。
+window.USNISA_VIJAYA_IAST = window.USNISA_VIJAYA_HIDAS_IAST;

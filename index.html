@@ -792,7 +792,7 @@ window.BonjiInput = { ascii2siddham, ascii2latin, latin2ascii, ascii2symbol, sid
 
 </script><script>
 // 佛頂尊勝陀羅尼：「本來無一物」版（yogabuddha.blogspot.tw，2020/2/17 修正）；非貝葉寫本校勘本。Hidas 校勘版見 usnisa-vijaya-hidas-iast.js。
-window.USNISA_VIJAYA_IAST = `namo bhagavate sarva trailokyāprati viśiṣṭāya buddhāya te namas
+window.USNISA_VIJAYA_BENLAI_IAST = `namo bhagavate sarva trailokyāprati viśiṣṭāya buddhāya te namas
 
 tadyathā oṃ bhrūṃ bhrūṃ bhrūṃ śodhāya śodhāya viśodhāya viśodhāya
 
@@ -896,6 +896,8 @@ samantān mocaya mocaya samantaraśmi pariśuddhe
 sarvatathāgata hṛdayādhiṣṭhānādhiṣṭhite
 
 oṃ mudre mudre mahāmudre mahāmudrā mantrapade svāhā`;
+// 預設範例：Hidas 校勘版
+window.USNISA_VIJAYA_IAST = window.USNISA_VIJAYA_HIDAS_IAST;
 
 
 </script><script>
@@ -1470,7 +1472,7 @@ window.AP_DEVA_SIDDHAM_152_FONT_DATA_URL = "data:font/woff2;base64,d09GMgABAAAAA
     });
     document.querySelector("#siddhamDocumentSample").addEventListener("click", () => {
       setDocument({ iast: window.USNISA_VIJAYA_IAST || "" });
-      reportStatus("已載入佛頂尊勝陀羅尼範例（「本來無一物」版）。");
+      reportStatus("已載入佛頂尊勝陀羅尼 Hidas 校勘版（Hidas 2020，尼泊爾寫本校勘）。");
     });
     document.querySelector("#siddhamDocumentClear").addEventListener("click", () => {
       setDocument({ iast: "" });
@@ -1726,15 +1728,15 @@ window.USER_MANTRA_IAST_TERMS = window.USER_MANTRA_IAST.flatMap((record) => [
     setStatus
   });
   document.querySelector("#siddhamDocumentSample").textContent = "載入尊勝咒範例";
-  const hidasSample = Object.assign(document.createElement("button"), {
-    type: "button", id: "siddhamDocumentHidasSample", textContent: "載入 Hidas 校勘版", disabled: !window.USNISA_VIJAYA_HIDAS_IAST
+  const benlaiSample = Object.assign(document.createElement("button"), {
+    type: "button", id: "siddhamDocumentBenlaiSample", textContent: "載入「本來無一物」版", disabled: !window.USNISA_VIJAYA_BENLAI_IAST
   });
-  document.querySelector("#siddhamDocumentSample").after(hidasSample);
-  hidasSample.addEventListener("click", () => {
+  document.querySelector("#siddhamDocumentSample").after(benlaiSample);
+  benlaiSample.addEventListener("click", () => {
     const box = document.querySelector("#siddhamDocumentIast");
-    box.value = window.USNISA_VIJAYA_HIDAS_IAST || "";
+    box.value = window.USNISA_VIJAYA_BENLAI_IAST || "";
     box.dispatchEvent(new Event("input", { bubbles: true }));
-    setStatus("已載入佛頂尊勝陀羅尼 Hidas 校勘版（Hidas 2020，尼泊爾寫本校勘）。");
+    setStatus("已載入佛頂尊勝陀羅尼「本來無一物」版（非寫本校勘本）。");
   });
 })();
 </script>

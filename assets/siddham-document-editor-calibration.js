@@ -605,7 +605,7 @@
     });
     document.querySelector("#siddhamDocumentSample").addEventListener("click", () => {
       setDocument({ iast: window.USNISA_VIJAYA_IAST || "" });
-      reportStatus("已載入佛頂尊勝陀羅尼範例（「本來無一物」版）。");
+      reportStatus("已載入佛頂尊勝陀羅尼 Hidas 校勘版（Hidas 2020，尼泊爾寫本校勘）。");
     });
     document.querySelector("#siddhamDocumentClear").addEventListener("click", () => {
       setDocument({ iast: "" });

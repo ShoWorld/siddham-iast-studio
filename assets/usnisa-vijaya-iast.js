@@ -1,5 +1,5 @@
 // 佛頂尊勝陀羅尼：「本來無一物」版（yogabuddha.blogspot.tw，2020/2/17 修正）；非貝葉寫本校勘本。Hidas 校勘版見 usnisa-vijaya-hidas-iast.js。
-window.USNISA_VIJAYA_IAST = `namo bhagavate sarva trailokyāprati viśiṣṭāya buddhāya te namas
+window.USNISA_VIJAYA_BENLAI_IAST = `namo bhagavate sarva trailokyāprati viśiṣṭāya buddhāya te namas
 
 tadyathā oṃ bhrūṃ bhrūṃ bhrūṃ śodhāya śodhāya viśodhāya viśodhāya
 

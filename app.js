@@ -100,14 +100,14 @@
     setStatus
   });
   document.querySelector("#siddhamDocumentSample").textContent = "載入尊勝咒範例";
-  const hidasSample = Object.assign(document.createElement("button"), {
-    type: "button", id: "siddhamDocumentHidasSample", textContent: "載入 Hidas 校勘版", disabled: !window.USNISA_VIJAYA_HIDAS_IAST
+  const benlaiSample = Object.assign(document.createElement("button"), {
+    type: "button", id: "siddhamDocumentBenlaiSample", textContent: "載入「本來無一物」版", disabled: !window.USNISA_VIJAYA_BENLAI_IAST
   });
-  document.querySelector("#siddhamDocumentSample").after(hidasSample);
-  hidasSample.addEventListener("click", () => {
+  document.querySelector("#siddhamDocumentSample").after(benlaiSample);
+  benlaiSample.addEventListener("click", () => {
     const box = document.querySelector("#siddhamDocumentIast");
-    box.value = window.USNISA_VIJAYA_HIDAS_IAST || "";
+    box.value = window.USNISA_VIJAYA_BENLAI_IAST || "";
     box.dispatchEvent(new Event("input", { bubbles: true }));
-    setStatus("已載入佛頂尊勝陀羅尼 Hidas 校勘版（Hidas 2020，尼泊爾寫本校勘）。");
+    setStatus("已載入佛頂尊勝陀羅尼「本來無一物」版（非寫本校勘本）。");
   });
 })();
